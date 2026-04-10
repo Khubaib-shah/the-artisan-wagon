@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  /* === COLORS === */
+  /* Replaced generic orange with a more sophisticated, deep copper/clay tone */
+  --color-primary: #C2410C; 
+  --color-primary-hover: #9A3412;
+  --color-accent: #B45309;
+  
+  /* Luxury Palette: Deep Charcoals and Soft Parchments */
+  --color-dark-bg: #121212;
+  --color-warm-bg: #FDFCFB;
+  --color-neutral-bg: #F5F5F5;
+  
+  /* Text colors with better contrast/character */
+  --color-dark-text: #1C1917;
+  --color-secondary-text: #57534E;
+  --color-light-text: #A8A29E;
+  --color-border-gray: #E7E5E4;
+
+  /* State colors */
+  --color-success: #15803D;
+  --color-warning: #B45309;
+
+  /* === FONTS === */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-inter: var(--font-inter);
+
+  /* === FONT SIZES (Refined scale) === */
+  --text-h1: 4rem;
+  --text-h1--line-height: 1.05;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 1.1;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.2;
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.625;
+}
+
+/* ======================================
+   BASE / RESET
+====================================== */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-warm-bg);
+  }
+
+  body {
+    background-color: var(--color-warm-bg);
+    color: var(--color-dark-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: var(--text-body--line-height);
+    font-size: var(--text-body);
+    selection-background-color: var(--color-primary);
+    selection-color: white;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: white;
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Refined, Minimal Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-warm-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-gray);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-light-text);
+  }
+}
+
+/* ======================================
+   EMBLA CAROUSEL
+====================================== */
+.embla {
+  overflow: hidden;
+}
+.embla__container {
+  display: flex;
+  touch-action: pan-y;
+}
+.embla__slide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* ======================================
+   UTILITIES
+====================================== */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle architectural hover reveal */
+.reveal-on-hover {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .reveal-on-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
