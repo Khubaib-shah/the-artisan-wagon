@@ -3,12 +3,16 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { User, Menu, X, ChevronRight, ShoppingBag } from "lucide-react";
+import { User, Menu, X, ChevronRight, ShoppingBag, ShoppingCart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useStore } from "@/lib/store";
+
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isCartOpen, setIsCartOpen, isCheckoutOpen, setIsCheckoutOpen, setCheckoutMode, cartItems, activeOrder } = useStore();
+  const [showTracker, setShowTracker] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -18,26 +22,25 @@ export const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
-        isScrolled 
-          ? "bg-white/80 backdrop-blur-xl h-16 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)]" 
-          : "bg-transparent h-24"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isScrolled
+        ? "bg-white/80 backdrop-blur-xl h-16 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)]"
+        : "bg-transparent h-24"
+        }`}
     >
       <div className="max-w-7xl !mx-auto px-6 lg:px-12 flex items-center justify-between h-full">
-        
+
         {/* Logo - Premium Serif Treatment */}
         <Link href="/" className="group flex items-center gap-3 active:scale-95 transition-transform">
-          <div className="bg-dark-bg p-2 rounded-sm rotate-3 group-hover:rotate-0 transition-transform">
-             <ShoppingBag className="w-5 h-5 text-warm-bg" />
+          <div className="bg-dark-bg p-2 rounded-sm group-hover:bg-primary transition-colors">
+            <ShoppingBag className="w-5 h-5 text-warm-bg" />
           </div>
           <div className="flex flex-col -gap-1">
-             <span className="font-serif text-xl tracking-wider text-dark-text leading-none font-bold uppercase">
-               The Artisan
-             </span>
-             <span className="font-sans text-[10px] font-black uppercase tracking-[0.4em] text-primary">
-               Wagon
-             </span>
+            <span className="font-serif text-xl tracking-wider text-dark-text leading-none font-bold uppercase transition-colors group-hover:text-primary">
+              The Artisan
+            </span>
+            <span className="font-sans text-[10px] font-black uppercase tracking-[0.4em] text-primary">
+              Wagon
+            </span>
           </div>
         </Link>
 
@@ -61,6 +64,22 @@ export const Navbar = () => {
 
         {/* Right Actions - Minimal Luxury */}
         <div className="hidden sm:flex items-center gap-8">
+          {/* Cart Trigger */}
+          <button
+            onClick={() => setIsCartOpen(true)}
+            className="group relative flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-dark-text hover:text-primary transition-all"
+          >
+            <div className="relative">
+              <ShoppingCart className="w-4 h-4" />
+              {cartItems.length > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[8px] flex items-center justify-center rounded-full border border-white">
+                  {cartItems.length}
+                </span>
+              )}
+            </div>
+            Cart
+          </button>
+
           <Link
             href="/auth/login"
             className="group flex items-center gap-2 text-xs font-bold text-dark-text hover:text-primary transition-all underline decoration-1 underline-offset-4 decoration-border-gray hover:decoration-primary"
@@ -93,13 +112,13 @@ export const Navbar = () => {
       {/* Luxury Mobile Menu Overlay */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div 
-             initial={{ opacity: 0, scale: 0.98 }}
-             animate={{ opacity: 1, scale: 1 }}
-             exit={{ opacity: 0, scale: 0.98 }}
-             className="fixed inset-0 top-0 left-0 w-full h-screen bg-warm-bg z-[90] flex flex-col justify-center px-12 gap-8"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            className="fixed inset-0 top-0 left-0 w-full h-screen bg-warm-bg z-[90] flex flex-col justify-center px-12 gap-8"
           >
-             {[
+            {[
               { name: "The Menu", href: "#menu" },
               { name: "Reservations", href: "#reservations" },
               { name: "Our Story", href: "#story" },
@@ -121,24 +140,26 @@ export const Navbar = () => {
                 </Link>
               </motion.div>
             ))}
-             
-             <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="mt-12"
-             >
-               <Link
-                 href="#reservations"
-                 onClick={() => setMenuOpen(false)}
-                 className="inline-block text-sm font-black text-white bg-dark-bg px-10 py-5 rounded-sm uppercase tracking-widest hover:bg-primary transition-colors"
-               >
-                 Reserve Your Experience
-               </Link>
-             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="mt-12"
+            >
+              <Link
+                href="#reservations"
+                onClick={() => setMenuOpen(false)}
+                className="inline-block text-sm font-black text-white bg-dark-bg px-10 py-5 rounded-sm uppercase tracking-widest hover:bg-primary transition-colors"
+              >
+                Reserve Your Experience
+              </Link>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
+
+
     </nav>
   );
 };

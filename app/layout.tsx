@@ -27,6 +27,7 @@ export const metadata: Metadata = {
 
 import { StoreProvider } from "@/lib/store";
 import { FloatingTracker } from "@/components/shared/FloatingTracker";
+import { GlobalModals } from "@/components/layout/GlobalModals";
 
 export default function RootLayout({
   children,
@@ -41,6 +42,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col selection:bg-primary selection:text-white">
         <StoreProvider>
           {children}
+          <GlobalModals />
           <FloatingTracker />
         </StoreProvider>
       </body>

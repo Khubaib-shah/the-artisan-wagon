@@ -23,29 +23,30 @@ interface DishModalProps {
 }
 
 export const DishModal = ({ item, onClose }: DishModalProps) => {
-  const { addOrder, isOnline } = useStore();
+  const { addToCart, isOnline, setIsCartOpen } = useStore();
+  const [quantity, setQuantity] = React.useState(1);
 
-  const handleAddToCart = () => {
-    if (!item || !isOnline) return;
-    const newOrder = {
-      id: `AW-${Math.floor(1000 + Math.random() * 9000)}`,
-      customerName: "Guest",
-      total: parseFloat(item.price || "0"),
-      status: "Received" as const,
-      createdAt: new Date(),
-      items: [
-        { id: Math.random().toString(), name: item.name, price: parseFloat(item.price || "0"), quantity: 1, image: item.image }
-      ],
-      milestones: [
-        { status: "Received" as OrderStatus, timestamp: new Date(), completed: true },
-        { status: "Preparing" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Chef Table" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Ready" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Delivered" as OrderStatus, timestamp: new Date(), completed: false },
-      ]
+  // Prevent scrolling when modal is open
+  React.useEffect(() => {
+    if (item) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
     };
-    addOrder(newOrder);
+  }, [item]);
+
+  const handleAddToCartClick = () => {
+    if (!item || !isOnline) return;
+    addToCart(item, quantity);
     onClose();
+    setQuantity(1);
+  };
+
+  const adjustQuantity = (delta: number) => {
+    setQuantity(prev => Math.max(1, prev + delta));
   };
 
   return (
@@ -156,13 +157,30 @@ export const DishModal = ({ item, onClose }: DishModalProps) => {
                 )}
 
                 {isOnline ? (
-                  <button
-                    onClick={handleAddToCart}
-                    className="group flex items-center gap-3 bg-dark-bg text-white px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-primary transition-all duration-500"
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    Order Now
-                  </button>
+                  <div className="flex items-center gap-6">
+                    <div className="flex items-center border border-border-gray p-1">
+                      <button 
+                        onClick={() => adjustQuantity(-1)}
+                        className="w-10 h-10 flex items-center justify-center hover:bg-neutral-bg transition-colors text-dark-text font-bold"
+                      >
+                        -
+                      </button>
+                      <span className="w-12 text-center font-bold text-dark-text">{quantity}</span>
+                      <button 
+                        onClick={() => adjustQuantity(1)}
+                        className="w-10 h-10 flex items-center justify-center hover:bg-neutral-bg transition-colors text-dark-text font-bold"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <button
+                      onClick={handleAddToCartClick}
+                      className="group flex items-center gap-3 bg-dark-bg text-white px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-primary transition-all duration-500"
+                    >
+                      <ShoppingBag className="w-4 h-4" />
+                      Add to Cart
+                    </button>
+                  </div>
                 ) : (
                   <div className="flex items-center gap-2 text-secondary-text">
                     <AlertCircle className="w-4 h-4" />

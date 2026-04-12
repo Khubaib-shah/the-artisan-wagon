@@ -72,6 +72,10 @@
     color: white;
   }
 
+  button,a{
+    cursor: pointer;
+  }
+
   img, video {
     max-width: 100%;
     height: auto;

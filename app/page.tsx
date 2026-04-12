@@ -1,4 +1,3 @@
-import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -11,6 +10,7 @@ import { FoodCategories } from "@/components/sections/FoodCategories";
 import { PromotionalBanners } from "@/components/sections/PromotionalBanners";
 import { ReservationForm } from "@/components/sections/ReservationForm";
 import { Preloader } from "@/components/shared/Preloader";
+import { SupportButton } from "@/components/shared/SupportButton";
 
 export default function Home() {
   return (
@@ -41,7 +41,7 @@ export default function Home() {
         {/* Multi-item horizontal categories */}
         <FoodCategories />
 
-    
+
         {/* App install section with phone mockups */}
         {/* <AppInstall /> */}
 
@@ -51,6 +51,9 @@ export default function Home() {
         {/* Final Functional Selection & Booking */}
         <ReservationForm />
       </main>
+
+      {/* Support Button */}
+      <SupportButton />
 
       {/* Site Footer */}
       <Footer />
