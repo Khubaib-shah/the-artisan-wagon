@@ -11,7 +11,7 @@ import { useStore } from "@/lib/store";
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { isCartOpen, setIsCartOpen, isCheckoutOpen, setIsCheckoutOpen, setCheckoutMode, cartItems, activeOrder } = useStore();
+  const { isCartOpen, setIsCartOpen, isCheckoutOpen, setIsCheckoutOpen, setCheckoutMode, cartCount, activeOrder } = useStore();
   const [showTracker, setShowTracker] = useState(false);
 
   useEffect(() => {
@@ -69,14 +69,20 @@ export const Navbar = () => {
             onClick={() => setIsCartOpen(true)}
             className="group relative flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-dark-text hover:text-primary transition-all"
           >
-            <div className="relative">
+            <motion.div 
+              id="cart-trigger"
+              key={cartCount}
+              animate={cartCount > 0 ? { scale: [1, 1.2, 1] } : {}}
+              transition={{ duration: 0.3 }}
+              className="relative"
+            >
               <ShoppingCart className="w-4 h-4" />
-              {cartItems.length > 0 && (
+              {cartCount > 0 && (
                 <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[8px] flex items-center justify-center rounded-full border border-white">
-                  {cartItems.length}
+                  {cartCount}
                 </span>
               )}
-            </div>
+            </motion.div>
             Cart
           </button>
 

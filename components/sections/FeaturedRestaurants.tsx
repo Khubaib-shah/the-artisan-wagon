@@ -109,14 +109,14 @@ const ExperienceDetailPanel = ({ exp, onClose }: { exp: Experience; onClose: () 
               <Link
                 href="#reservations"
                 onClick={onClose}
-                className="flex-1 flex items-center justify-center gap-3 bg-dark-bg text-white py-5 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-primary transition-all duration-500 group"
+                className="flex-1 flex items-center justify-center gap-3 bg-dark-bg text-white py-5 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-primary transition-all duration-500 group whitespace-nowrap"
               >
                 Book This Experience
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <button
                 onClick={onClose}
-                className="flex-1 py-5 border border-border-gray text-[10px] font-black uppercase tracking-[0.3em] text-secondary-text hover:border-dark-bg hover:text-dark-bg transition-all"
+                className="flex-1 py-5 border border-border-gray text-[10px] font-black uppercase tracking-[0.3em] text-secondary-text hover:border-dark-bg hover:text-dark-bg transition-all whitespace-nowrap"
               >
                 Back to Gallery
               </button>

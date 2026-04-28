@@ -23,7 +23,7 @@ interface DishModalProps {
 }
 
 export const DishModal = ({ item, onClose }: DishModalProps) => {
-  const { addToCart, isOnline, setIsCartOpen } = useStore();
+  const { addToCart, isOnline, setIsCartOpen, triggerFlyToCart } = useStore();
   const [quantity, setQuantity] = React.useState(1);
 
   // Prevent scrolling when modal is open
@@ -38,8 +38,12 @@ export const DishModal = ({ item, onClose }: DishModalProps) => {
     };
   }, [item]);
 
-  const handleAddToCartClick = () => {
+  const handleAddToCartClick = (e: React.MouseEvent) => {
     if (!item || !isOnline) return;
+
+    // Trigger animation
+    triggerFlyToCart(item.image, e.clientX, e.clientY);
+
     addToCart(item, quantity);
     onClose();
     setQuantity(1);
@@ -178,7 +182,7 @@ export const DishModal = ({ item, onClose }: DishModalProps) => {
                       className="group flex items-center gap-3 bg-dark-bg text-white px-8 py-5 text-[10px] font-black uppercase tracking-[0.3em] hover:bg-primary transition-all duration-500"
                     >
                       <ShoppingBag className="w-4 h-4" />
-                      Add to Cart
+                      Add
                     </button>
                   </div>
                 ) : (

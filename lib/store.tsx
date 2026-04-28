@@ -20,12 +20,15 @@ interface StoreContextType {
   updateCartQuantity: (itemId: string, delta: number) => void;
   clearCart: () => void;
   cartTotal: number;
+  cartCount: number;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   isCheckoutOpen: boolean;
   setIsCheckoutOpen: (open: boolean) => void;
   checkoutMode: 'standard' | 'quick';
   setCheckoutMode: (mode: 'standard' | 'quick') => void;
+  flyingItem: { image: string, x: number, y: number } | null;
+  triggerFlyToCart: (image: string, x: number, y: number) => void;
 }
 
 const ArtisanStoreContext = createContext<StoreContextType | undefined>(undefined);
@@ -39,6 +42,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutMode, setCheckoutMode] = useState<'standard' | 'quick'>('standard');
+  const [flyingItem, setFlyingItem] = useState<{ image: string, x: number, y: number } | null>(null);
 
   useEffect(() => {
     const savedOrders = localStorage.getItem('aw_orders');
@@ -160,7 +164,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = () => setCartItems([]);
 
+  const triggerFlyToCart = (image: string | undefined, x: number, y: number) => {
+    if (!image) return;
+    setFlyingItem({ image, x, y });
+    setTimeout(() => setFlyingItem(null), 1500);
+  };
+
   const cartTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+  const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   const value = {
     orders,
@@ -179,12 +190,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updateCartQuantity,
     clearCart,
     cartTotal,
+    cartCount,
     isCartOpen,
     setIsCartOpen,
     isCheckoutOpen,
     setIsCheckoutOpen,
     checkoutMode,
-    setCheckoutMode
+    setCheckoutMode,
+    flyingItem,
+    triggerFlyToCart
   };
 
   return (

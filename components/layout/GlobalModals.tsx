@@ -5,6 +5,7 @@ import { useStore } from "@/lib/store";
 import { CartDrawer } from "@/components/sections/CartDrawer";
 import { CheckoutModal } from "@/components/shared/CheckoutModal";
 import { OrderTracker } from "@/components/shared/OrderTracker";
+import { FlyingImage } from "@/components/shared/FlyingImage";
 
 export const GlobalModals = () => {
     const { 
@@ -32,6 +33,7 @@ export const GlobalModals = () => {
                 onClose={() => setIsCheckoutOpen(false)}
             />
             {activeOrder && <OrderTracker />}
+            <FlyingImage />
         </>
     );
 };

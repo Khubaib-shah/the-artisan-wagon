@@ -18,17 +18,17 @@ const MENU_ITEMS: DishItem[] = [
 ];
 
 export const PopularItems = () => {
-  const { addToCart, isOnline, setIsCartOpen, setIsCheckoutOpen, setCheckoutMode } = useStore();
+  const { addToCart, isOnline, triggerFlyToCart } = useStore();
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true, dragFree: true });
   const [selectedDish, setSelectedDish] = useState<DishItem | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
 
-  // This now handles the "Quick" action - silent addition to cart
   const handleSilentAddToCart = (e: React.MouseEvent, item: DishItem) => {
     e.stopPropagation();
     if (!isOnline) return;
+    
+    triggerFlyToCart(item.image, e.clientX, e.clientY);
     addToCart(item, 1);
-
     setAddedId(item.name);
     setTimeout(() => setAddedId(null), 2000);
   };
@@ -64,11 +64,12 @@ export const PopularItems = () => {
         </div>
 
         <div className="embla overflow-hidden" ref={emblaRef}>
-          <div className="embla__container flex -ml-8">
+          <div className="embla__container flex -ml-6">
             {MENU_ITEMS.map((item, index) => (
               <div
                 key={index}
-                className="embla__slide flex-[0_0_100%] sm:flex-[0_0_50%] lg:flex-[0_0_33.333333%] pl-8 min-w-0"
+                className="embla__slide pl-6 min-w-0"
+                style={{ flex: '0 0 25%' }}
               >
                 <div
                   onClick={() => setSelectedDish(item)}
@@ -95,7 +96,7 @@ export const PopularItems = () => {
                             setSelectedDish(item);
                           }}
                           disabled={!isOnline}
-                          className="flex-1 backdrop-blur-md text-white py-3.5 text-[9px] font-black uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2 bg-dark-bg/90 hover:bg-neutral-800"
+                          className="flex-1 backdrop-blur-md text-white py-3.5 text-[9px] font-black uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2 bg-dark-bg/90 hover:bg-neutral-800 whitespace-nowrap"
                         >
                           <ShoppingBag className="w-3 h-3" />
                           Add to Cart

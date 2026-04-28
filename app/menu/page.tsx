@@ -56,7 +56,7 @@ const ALL_DISHES: (DishItem & { categoryId: string })[] = [
 export function MenuPageContent() {
   const [selectedDish, setSelectedDish] = useState<DishItem | null>(null);
   const [activeCategory, setActiveCategory] = useState("starters");
-  const { addOrder, isOnline } = useStore();
+  const { addToCart, setIsCartOpen, triggerFlyToCart, isOnline } = useStore();
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -69,22 +69,12 @@ export function MenuPageContent() {
   const handleQuickOrder = (e: React.MouseEvent, item: DishItem) => {
     e.stopPropagation();
     if (!isOnline) return;
-    const newOrder = {
-      id: `AW-${Math.floor(1000 + Math.random() * 9000)}`,
-      customerName: "Guest",
-      total: parseFloat(item.price || "0"),
-      status: "Received" as const,
-      createdAt: new Date(),
-      items: [{ id: Math.random().toString(), name: item.name, price: parseFloat(item.price || "0"), quantity: 1, image: item.image }],
-      milestones: [
-        { status: "Received" as OrderStatus, timestamp: new Date(), completed: true },
-        { status: "Preparing" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Chef Table" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Ready" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Delivered" as OrderStatus, timestamp: new Date(), completed: false },
-      ]
-    };
-    addOrder(newOrder);
+    
+    // Trigger animation
+    triggerFlyToCart(item.image, e.clientX, e.clientY);
+    
+    addToCart(item, 1);
+    // setIsCartOpen(true);
   };
 
   const visibleDishes = ALL_DISHES.filter(d => d.categoryId === activeCategory);

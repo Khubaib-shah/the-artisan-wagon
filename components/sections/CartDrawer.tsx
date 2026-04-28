@@ -13,7 +13,7 @@ interface CartDrawerProps {
 }
 
 export const CartDrawer = ({ isOpen, onClose, onCheckout }: CartDrawerProps) => {
-  const { cartItems, removeFromCart, updateCartQuantity, cartTotal } = useStore();
+  const { cartItems, removeFromCart, updateCartQuantity, cartTotal, cartCount } = useStore();
 
   // Prevent scrolling when drawer is open
   React.useEffect(() => {
@@ -54,7 +54,7 @@ export const CartDrawer = ({ isOpen, onClose, onCheckout }: CartDrawerProps) => 
                 <ShoppingBag className="w-5 h-5 text-primary" />
                 <h2 className="font-serif text-2xl text-dark-text italic font-bold">Your Cart</h2>
                 <span className="bg-neutral-bg text-[10px] font-black px-2 py-0.5 border border-border-gray">
-                  {cartItems.length} ITEMS
+                  {cartCount} ITEMS
                 </span>
               </div>
               <button

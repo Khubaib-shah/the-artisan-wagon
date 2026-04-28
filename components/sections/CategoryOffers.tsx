@@ -49,27 +49,18 @@ const OFFERS: DishItem[] = [
 
 export const CategoryOffers = () => {
   const [selectedDish, setSelectedDish] = useState<DishItem | null>(null);
-  const { addOrder, isOnline } = useStore();
+  const { addToCart, setIsCartOpen, triggerFlyToCart, isOnline } = useStore();
 
   const handleQuickOrder = (e: React.MouseEvent, offer: DishItem) => {
     e.stopPropagation();
     if (!isOnline) return;
-    const newOrder = {
-      id: `AW-${Math.floor(1000 + Math.random() * 9000)}`,
-      customerName: "Guest",
-      total: parseFloat(offer.price || "0"),
-      status: "Received" as const,
-      createdAt: new Date(),
-      items: [{ id: Math.random().toString(), name: offer.name, price: parseFloat(offer.price || "0"), quantity: 1, image: offer.image }],
-      milestones: [
-        { status: "Received" as OrderStatus, timestamp: new Date(), completed: true },
-        { status: "Preparing" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Chef Table" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Ready" as OrderStatus, timestamp: new Date(), completed: false },
-        { status: "Delivered" as OrderStatus, timestamp: new Date(), completed: false },
-      ]
-    };
-    addOrder(newOrder);
+
+    // Trigger animation
+    triggerFlyToCart(offer.image, e.clientX, e.clientY);
+
+    addToCart(offer, 1);
+    // Remove automatic opening of cart drawer to allow animation to be visible
+    // setIsCartOpen(true);
   };
 
   return (
