@@ -12,12 +12,12 @@ export default function KitchenPage() {
   const kitchenOrders = orders.filter(o => o.status !== "Delivered" && o.status !== "Ready");
 
   return (
-    <div className="bg-dark-bg min-h-screen p-8 lg:p-12 flex flex-col gap-10">
+    <div className=" min-h-screen p-8 lg:p-12 flex flex-col gap-10">
       <div className="flex flex-col gap-10">
         {/* Simple Professional Header */}
         <div className="flex justify-between items-end border-b border-white/10 pb-8">
            <div className="flex flex-col gap-2">
-              <h1 className="text-white font-serif text-4xl italic font-bold">The Pass</h1>
+              <h1 className="text-dark-bg font-serif text-4xl italic font-bold">The Pass</h1>
               <p className="text-primary text-[10px] font-black uppercase tracking-[0.4em]">Active Culinary Tickets</p>
            </div>
            
@@ -30,8 +30,8 @@ export default function KitchenPage() {
         </div>
 
         {/* Tickets — horizontal scroll */}
-        <div className="overflow-x-auto pb-6 -mx-2 px-2">
-          <div className="flex gap-6 w-max">
+        <div className="pb-6 -mx-2 px-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
             {kitchenOrders.length > 0 ? (
               kitchenOrders.map((order, i) => (
                 <motion.div
@@ -41,7 +41,7 @@ export default function KitchenPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9, y: 50 }}
                   transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-[400px] shrink-0 flex flex-col bg-white shadow-2xl skew-x-[-0.5deg]"
+                  className="shrink-0 flex flex-col bg-white shadow-2xl skew-x-[-0.5deg]"
                 >
                   <div className="skew-x-[0.5deg]">
                     {/* Ticket Header */}

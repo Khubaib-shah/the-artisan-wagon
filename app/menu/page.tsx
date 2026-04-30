@@ -3,8 +3,8 @@
 import React, { useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ShoppingBag, ChevronLeft, AlertCircle } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ShoppingBag, ChevronLeft, AlertCircle, Clock } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { DishModal, DishItem } from "@/components/shared/DishModal";
 import { useStore } from "@/lib/store";
@@ -104,12 +104,6 @@ export function MenuPageContent() {
           <h1 className="font-serif text-6xl md:text-8xl text-white leading-[0.9] tracking-tight">
             The<br /><span className="italic text-primary">Menu</span>.
           </h1>
-          {!isOnline && (
-            <div className="mt-8 inline-flex items-center gap-3 bg-red-500/20 border border-red-500/40 px-6 py-3">
-              <AlertCircle className="w-4 h-4 text-red-400" />
-              <span className="text-red-300 text-[10px] font-black uppercase tracking-widest">Restaurant Currently Closed — Orders Paused</span>
-            </div>
-          )}
         </div>
       </section>
 
@@ -215,6 +209,43 @@ export function MenuPageContent() {
 
       <Footer />
       <DishModal item={selectedDish} onClose={() => setSelectedDish(null)} />
+
+      {/* Aesthetic Closed Status - Fixed UI */}
+      <AnimatePresence>
+        {!isOnline && (
+          <motion.div 
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 100, opacity: 0 }}
+            className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-3rem)] max-w-lg"
+          >
+            <div className="bg-dark-bg/95 backdrop-blur-2xl border border-white/10 p-5 flex items-center justify-between shadow-2xl relative overflow-hidden">
+              {/* Background accent line */}
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-red-500/30" />
+              
+              <div className="flex items-center gap-5">
+                <div className="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 relative">
+                  <div className="absolute inset-0 rounded-full bg-red-500/20 animate-ping" />
+                  <Clock className="w-5 h-5 relative z-10" />
+                </div>
+                <div className="flex flex-col">
+                  <h4 className="text-[10px] font-black text-white uppercase tracking-[0.4em] mb-1">Kitchen is Resting</h4>
+                  <p className="text-[9px] font-medium text-white/50 uppercase tracking-[0.15em] leading-relaxed">
+                    Orders are currently paused. We resume tomorrow at 10 AM.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="hidden sm:block border-l border-white/10 pl-6 ml-6">
+                 <div className="flex flex-col items-end whitespace-nowrap">
+                    <span className="text-[8px] font-black text-white/30 uppercase tracking-[0.3em] mb-1">Status</span>
+                    <span className="text-[9px] font-black text-red-400 uppercase tracking-[0.2em]">OFFLINE</span>
+                 </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

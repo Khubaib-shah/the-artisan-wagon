@@ -123,7 +123,7 @@ export const Footer = () => (
            <p className="text-sm font-medium text-light-text leading-relaxed italic mb-8">
               "Subscribe to receive notes on seasonal transitions and curated culinary events."
            </p>
-           <div className="flex items-center gap-4 bg-white/5 border-b border-white/10 focus-within:border-primary transition-all pr-4 pb-2">
+           <div className="flex items-center gap-4 relative group px-3 py-2 bg-white/5 border-b border-white/10 focus-within:border-primary transition-all pr-4 pb-2">
               <input
                 type="email"
                 placeholder="Enter your email"

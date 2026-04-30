@@ -11,15 +11,34 @@ export interface OrderItem {
 export interface Order {
   id: string;
   customerName: string;
+  customerEmail?: string;
+  customerPhone?: string;
   items: OrderItem[];
   total: number;
   status: OrderStatus;
+  orderType?: 'order' | 'reservation';
   createdAt: Date;
+  // Reservation specific fields
+  reservationDate?: string;
+  reservationTime?: string;
+  guests?: number;
+  tableId?: string;
+  tableNumber?: string;
+  occasion?: string;
+  specialInstructions?: string;
   milestones: {
     status: OrderStatus;
     timestamp: Date;
     completed: boolean;
   }[];
+}
+
+export interface Table {
+  id: string;
+  number: string;
+  capacity: number;
+  isAvailable: boolean;
+  status: 'available' | 'occupied' | 'reserved';
 }
 
 export const CATEGORIES = [
@@ -32,6 +51,7 @@ export const INITIAL_ORDERS: Order[] = [
     customerName: 'Julian Casablancas',
     total: 124.50,
     status: 'Preparing',
+    orderType: 'order',
     createdAt: new Date(Date.now() - 3600000),
     items: [
       { id: '1', name: 'Wagyu Forest', price: 68, quantity: 1, image: '/assets/images/menu/Image.png' },
@@ -50,6 +70,7 @@ export const INITIAL_ORDERS: Order[] = [
     customerName: 'Fiona Apple',
     total: 89.00,
     status: 'Received',
+    orderType: 'order',
     createdAt: new Date(Date.now() - 600000),
     items: [
       { id: '3', name: 'Coastal Scallops', price: 89, quantity: 1, image: '/assets/images/deals/left.png' }
@@ -62,6 +83,17 @@ export const INITIAL_ORDERS: Order[] = [
       { status: 'Delivered', timestamp: new Date(), completed: false },
     ]
   }
+];
+
+export const INITIAL_TABLES: Table[] = [
+  { id: 'T1', number: '01', capacity: 2, isAvailable: true, status: 'available' },
+  { id: 'T2', number: '02', capacity: 2, isAvailable: true, status: 'available' },
+  { id: 'T3', number: '03', capacity: 4, isAvailable: true, status: 'available' },
+  { id: 'T4', number: '04', capacity: 4, isAvailable: true, status: 'available' },
+  { id: 'T5', number: '05', capacity: 6, isAvailable: true, status: 'available' },
+  { id: 'T6', number: '06', capacity: 8, isAvailable: true, status: 'available' },
+  { id: 'T7', number: '07', capacity: 2, isAvailable: false, status: 'occupied' },
+  { id: 'T8', number: '08', capacity: 4, isAvailable: true, status: 'available' },
 ];
 
 export const ANALYTICS_DATA = [

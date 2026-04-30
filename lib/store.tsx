@@ -1,13 +1,13 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Order, OrderStatus, INITIAL_ORDERS, OrderItem } from './mock-data';
+import { Order, OrderStatus, INITIAL_ORDERS, OrderItem, Table, INITIAL_TABLES } from './mock-data';
 
 interface StoreContextType {
   orders: Order[];
   isAuthenticated: boolean;
   isOnline: boolean;
-  login: (pass: string) => boolean;
+  login: (email: string, pass: string) => boolean;
   logout: () => void;
   toggleOnline: () => void;
   updateOrderStatus: (orderId: string, status: OrderStatus) => void;
@@ -29,6 +29,12 @@ interface StoreContextType {
   setCheckoutMode: (mode: 'standard' | 'quick') => void;
   flyingItem: { image: string, x: number, y: number } | null;
   triggerFlyToCart: (image: string, x: number, y: number) => void;
+  // Tables
+  tables: Table[];
+  updateTableStatus: (tableId: string, status: Table['status']) => void;
+  addTable: (table: Table) => void;
+  removeTable: (tableId: string) => void;
+  updateTable: (table: Table) => void;
 }
 
 const ArtisanStoreContext = createContext<StoreContextType | undefined>(undefined);
@@ -43,12 +49,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutMode, setCheckoutMode] = useState<'standard' | 'quick'>('standard');
   const [flyingItem, setFlyingItem] = useState<{ image: string, x: number, y: number } | null>(null);
+  const [tables, setTables] = useState<Table[]>([]);
 
   useEffect(() => {
     const savedOrders = localStorage.getItem('aw_orders');
     const savedAuth = localStorage.getItem('aw_auth');
     const savedOnline = localStorage.getItem('aw_online');
     const savedCart = localStorage.getItem('aw_cart');
+    const savedTables = localStorage.getItem('aw_tables');
 
     if (savedOrders) {
       try {
@@ -73,27 +81,42 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
+    if (savedTables) {
+      try {
+        setTables(JSON.parse(savedTables));
+      } catch {
+        setTables(INITIAL_TABLES);
+      }
+    } else {
+      setTables(INITIAL_TABLES);
+    }
+
     if (savedAuth === 'true') setIsAuthenticated(true);
     if (savedOnline === 'false') setIsOnline(false);
   }, []);
 
   useEffect(() => {
-    if (orders.length > 0) {
-      localStorage.setItem('aw_orders', JSON.stringify(orders));
-    }
+    localStorage.setItem('aw_orders', JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
     localStorage.setItem('aw_cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
-  const login = (pass: string) => {
-    if (pass === 'admin123') {
+  useEffect(() => {
+    localStorage.setItem('aw_tables', JSON.stringify(tables));
+  }, [tables]);
+
+  const login = (email: string, pass: string) => {
+
+    if ((email == "admin@artisan.com" || email == "admin") && pass === 'admin123') {
       setIsAuthenticated(true);
       localStorage.setItem('aw_auth', 'true');
       return true;
     }
-    return false;
+    else {
+      return false;
+    }
   };
 
   const logout = () => {
@@ -173,6 +196,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const cartTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
+  // Table Management
+  const updateTableStatus = (tableId: string, status: Table['status']) => {
+    setTables(prev => prev.map(t => t.id === tableId ? { ...t, status, isAvailable: status === 'available' } : t));
+  };
+
+  const addTable = (table: Table) => {
+    setTables(prev => [...prev, table]);
+  };
+
+  const removeTable = (tableId: string) => {
+    setTables(prev => prev.filter(t => t.id !== tableId));
+  };
+
+  const updateTable = (table: Table) => {
+    setTables(prev => prev.map(t => t.id === table.id ? table : t));
+  };
+
   const value = {
     orders,
     isAuthenticated,
@@ -198,7 +238,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     checkoutMode,
     setCheckoutMode,
     flyingItem,
-    triggerFlyToCart
+    triggerFlyToCart,
+    tables,
+    updateTableStatus,
+    addTable,
+    removeTable,
+    updateTable
   };
 
   return (

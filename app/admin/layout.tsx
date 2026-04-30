@@ -17,12 +17,16 @@ import {
   User,
   ExternalLink,
   Power,
+  Calendar,
+  Grid,
 } from "lucide-react";
 
 const NAV_ITEMS = [
   { name: "Overview", icon: LayoutDashboard, href: "/admin" },
   { name: "Orders", icon: ShoppingBag, href: "/admin/orders" },
   { name: "Kitchen", icon: ChefHat, href: "/admin/kitchen" },
+  { name: "Bookings", icon: Calendar, href: "/admin/bookings" },
+  { name: "Tables", icon: Grid, href: "/admin/tables" },
   { name: "Reports", icon: BarChart3, href: "/admin/reports" },
 ];
 
@@ -31,7 +35,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth < 1024;
+      setIsMobile(mobile);
+      // Auto-close sidebar on mobile initially, or keep open on desktop
+      if (mobile) setIsSidebarOpen(false);
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     setHasMounted(true);
@@ -49,36 +67,40 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* ── Sidebar — always in DOM, slides in/out via transform ── */}
       <aside
         style={{
-          width: isSidebarOpen ? 288 : 0,
-          minWidth: isSidebarOpen ? 288 : 0,
+          width: isMobile ? (isSidebarOpen ? 288 : 0) : (isSidebarOpen ? 288 : 88),
+          minWidth: isMobile ? (isSidebarOpen ? 288 : 0) : (isSidebarOpen ? 288 : 88),
           transition: 'width 0.5s cubic-bezier(0.16, 1, 0.3, 1), min-width 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
-          overflow: 'hidden',
         }}
-        className="relative z-50 h-screen bg-dark-bg border-r border-white/5 flex flex-col shadow-2xl shrink-0"
+        className="relative z-50 h-screen bg-dark-bg border-r border-white/5 flex flex-col shadow-2xl shrink-0 overflow-hidden"
       >
         {/* Inner wrapper keeps content from wrapping during animation */}
-        <div className="w-72 h-full flex flex-col">
+        <div className={`h-full flex flex-col transition-all duration-500 ${isSidebarOpen ? "w-72" : "w-[88px]"}`}>
           {/* Brand */}
-          <div className="p-10 border-b border-white/5 shrink-0">
+          <div className={`border-b border-white/5 shrink-0 transition-all duration-500 ${isSidebarOpen ? "p-10" : "p-6 flex justify-center"}`}>
             <Link href="/admin" className="flex flex-col gap-1 items-start">
-              <span className="font-serif text-xl tracking-[0.3em] text-white font-bold uppercase">
-                The Artisan
+              <span className={`font-serif tracking-[0.3em] text-white font-bold uppercase transition-all duration-500 ${isSidebarOpen ? "text-xl" : "text-xs"}`}>
+                {isSidebarOpen ? "The Artisan" : "A"}
               </span>
-              <span className="font-sans text-[9px] font-black uppercase tracking-[0.5em] text-primary">
-                Dashboard
-              </span>
+              {isSidebarOpen && (
+                <span className="font-sans text-[9px] font-black uppercase tracking-[0.5em] text-primary">
+                  Dashboard
+                </span>
+              )}
             </Link>
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 px-6 py-12 flex flex-col gap-2">
+          <nav className={`flex-1 flex flex-col gap-2 transition-all duration-500 ${isSidebarOpen ? "px-6 py-12" : "px-3 py-12 items-center"}`}>
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href));
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`group flex items-center justify-between px-6 py-5 rounded-sm transition-all duration-500 overflow-hidden relative ${
+                  title={!isSidebarOpen ? item.name : ""}
+                  className={`group flex items-center rounded-sm transition-all duration-500 overflow-hidden relative ${
+                    isSidebarOpen ? "justify-between px-6 py-5" : "justify-center w-12 h-12"
+                  } ${
                     isActive ? "text-white" : "text-white/40 hover:text-white"
                   }`}
                 >
@@ -90,31 +112,40 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   )}
                   <div className="flex items-center gap-5 relative z-10">
                     <item.icon className={`w-4 h-4 transition-colors ${isActive ? "text-primary" : "group-hover:text-primary"}`} />
-                    <span className="text-[10px] font-black uppercase tracking-[0.3em] translate-y-0.5 whitespace-nowrap">{item.name}</span>
+                    {isSidebarOpen && (
+                      <span className="text-[10px] font-black uppercase tracking-[0.3em] translate-y-0.5 whitespace-nowrap">
+                        {item.name}
+                      </span>
+                    )}
                   </div>
-                  {isActive && <ChevronRight className="w-3 h-3 text-primary relative z-10" />}
+                  {isActive && isSidebarOpen && <ChevronRight className="w-3 h-3 text-primary relative z-10" />}
                 </Link>
               );
             })}
           </nav>
 
           {/* User Footer */}
-          <div className="p-8 border-t border-white/5 bg-white/[0.02] shrink-0">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary border border-primary/30">
+          <div className={`border-t border-white/5 bg-white/[0.02] shrink-0 transition-all duration-500 ${isSidebarOpen ? "p-8" : "p-4 flex flex-col items-center gap-4"}`}>
+            <div className={`flex items-center gap-4 ${isSidebarOpen ? "mb-8" : "mb-0"}`}>
+              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary border border-primary/30 shrink-0">
                 <User className="w-5 h-5" />
               </div>
-              <div className="flex flex-col">
-                <span className="text-[10px] font-black uppercase tracking-widest text-white whitespace-nowrap">Admin</span>
-                <span className="text-[9px] font-serif italic text-white/40 whitespace-nowrap">Logged In</span>
-              </div>
+              {isSidebarOpen && (
+                <div className="flex flex-col">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white whitespace-nowrap">Admin</span>
+                  <span className="text-[9px] font-serif italic text-white/40 whitespace-nowrap">Logged In</span>
+                </div>
+              )}
             </div>
             <button 
               onClick={() => { logout(); router.push("/auth/login"); }}
-              className="group w-full flex items-center gap-4 text-white/40 hover:text-primary transition-colors py-2"
+              title={!isSidebarOpen ? "Log Out" : ""}
+              className={`group flex items-center gap-4 text-white/40 hover:text-primary transition-colors ${isSidebarOpen ? "w-full py-2" : "justify-center"}`}
             >
               <LogOut className="w-4 h-4" />
-              <span className="text-[9px] font-black uppercase tracking-[0.4em] whitespace-nowrap">Log Out</span>
+              {isSidebarOpen && (
+                <span className="text-[9px] font-black uppercase tracking-[0.4em] whitespace-nowrap">Log Out</span>
+              )}
             </button>
           </div>
         </div>

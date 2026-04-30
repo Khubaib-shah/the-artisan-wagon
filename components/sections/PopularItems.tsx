@@ -4,7 +4,6 @@ import React, { useState, useCallback } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ShoppingBag, AlertCircle, CheckCircle2, Zap } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
-import { motion } from "framer-motion";
 import { useStore } from "@/lib/store";
 import { DishModal, DishItem } from "@/components/shared/DishModal";
 
@@ -96,19 +95,33 @@ export const PopularItems = () => {
                             setSelectedDish(item);
                           }}
                           disabled={!isOnline}
-                          className="flex-1 backdrop-blur-md text-white py-3.5 text-[9px] font-black uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2 bg-dark-bg/90 hover:bg-neutral-800 whitespace-nowrap"
+                          className="flex-1 backdrop-blur-md text-white py-3.5 text-[9px] font-black uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2 bg-dark-bg/90 hover:bg-neutral-800 whitespace-nowrap disabled:opacity-50"
                         >
-                          <ShoppingBag className="w-3 h-3" />
-                          Add to Cart
+                          {isOnline ? (
+                            <>
+                              <ShoppingBag className="w-3 h-3" />
+                              Add to Cart
+                            </>
+                          ) : (
+                            <>
+                              <AlertCircle className="w-3 h-3" />
+                              Closed
+                            </>
+                          )}
                         </button>
 
                         <button
                           onClick={(e) => handleSilentAddToCart(e, item)}
                           disabled={!isOnline || addedId === item.name}
-                          className={`px-4 backdrop-blur-md text-white py-3.5 text-[9px] font-black uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2 ${addedId === item.name ? "bg-green-600" : "bg-primary hover:bg-primary-hover"
+                          className={`px-4 backdrop-blur-md text-white py-3.5 text-[9px] font-black uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2 disabled:opacity-50 ${addedId === item.name ? "bg-green-600" : "bg-primary hover:bg-primary-hover"
                             }`}
                         >
-                          {addedId === item.name ? (
+                          {!isOnline ? (
+                            <>
+                              <AlertCircle className="w-3 h-3" />
+                              Closed
+                            </>
+                          ) : addedId === item.name ? (
                             <>
                               <CheckCircle2 className="w-3 h-3 text-white" />
                               Saved

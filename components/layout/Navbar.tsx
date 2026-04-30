@@ -1,19 +1,28 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import  { useState, useEffect } from "react";
 import Link from "next/link";
-import { User, Menu, X, ChevronRight, ShoppingBag, ShoppingCart } from "lucide-react";
+import {
+  User,
+  Menu,
+  X,
+  ChevronRight,
+  ShoppingBag,
+  ShoppingCart,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useStore } from "@/lib/store";
-
+import { usePathname } from "next/navigation";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { isCartOpen, setIsCartOpen, isCheckoutOpen, setIsCheckoutOpen, setCheckoutMode, cartCount, activeOrder } = useStore();
-  const [showTracker, setShowTracker] = useState(false);
+  const {
+    setIsCartOpen,
+    cartCount,
+  } = useStore();
 
+  const pathname = usePathname();
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
@@ -22,23 +31,26 @@ export const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isScrolled
-        ? "bg-white/80 backdrop-blur-xl h-16 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)]"
-        : "bg-transparent h-24"
-        }`}
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
+        isScrolled
+          ? "bg-white/80 backdrop-blur-xl h-16 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)]"
+          : "bg-transparent h-24"
+      }`}
     >
       <div className="max-w-7xl !mx-auto px-6 lg:px-12 flex items-center justify-between h-full">
-
         {/* Logo - Premium Serif Treatment */}
-        <Link href="/" className="group flex items-center gap-3 active:scale-95 transition-transform">
-          <div className="bg-dark-bg p-2 rounded-sm group-hover:bg-primary transition-colors">
-            <ShoppingBag className="w-5 h-5 text-warm-bg" />
+        <Link
+          href="/"
+          className="group flex items-center gap-3 active:scale-95 transition-transform"
+        >
+          <div className={`p-2 rounded-sm group-hover:bg-primary transition-colors ${isScrolled ? "bg-dark-bg" : "bg-primary"}`}>
+            <ShoppingBag className={`w-5 h-5 ${isScrolled ? "text-warm-bg" : "text-white"}`} />
           </div>
           <div className="flex flex-col -gap-1">
-            <span className="font-serif text-xl tracking-wider text-dark-text leading-none font-bold uppercase transition-colors group-hover:text-primary">
+            <span className={`${isScrolled ? "text-dark-text" : "text-primary"} font-serif text-xl tracking-wider leading-none font-bold uppercase transition-colors group-hover:text-primary`}>
               The Artisan
             </span>
-            <span className="font-sans text-[10px] font-black uppercase tracking-[0.4em] text-primary">
+            <span className={`${isScrolled ? "text-dark-text" : "text-primary"} font-sans text-[10px] font-black uppercase tracking-[0.4em]`}>
               Wagon
             </span>
           </div>
@@ -55,7 +67,7 @@ export const Navbar = () => {
             <Link
               key={link.name}
               href={link.href}
-              className="text-[11px] font-black uppercase tracking-[0.2em] text-secondary-text hover:text-primary transition-colors"
+              className={`text-[11px] font-black uppercase tracking-[0.2em] ${isScrolled ? "text-dark-text" : "text-white"} hover:text-primary transition-colors`}
             >
               {link.name}
             </Link>
@@ -67,9 +79,9 @@ export const Navbar = () => {
           {/* Cart Trigger */}
           <button
             onClick={() => setIsCartOpen(true)}
-            className="group relative flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-dark-text hover:text-primary transition-all"
+            className={`group relative flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] ${isScrolled ? "text-dark-text" : "text-white"} hover:text-primary transition-all`}
           >
-            <motion.div 
+            <motion.div
               id="cart-trigger"
               key={cartCount}
               animate={cartCount > 0 ? { scale: [1, 1.2, 1] } : {}}
@@ -83,26 +95,31 @@ export const Navbar = () => {
                 </span>
               )}
             </motion.div>
-            Cart
+            <div className="flex flex-col items-end gap-1 hover:text-primary transition-colors duration-300">
+              Cart
+              <div className={`h-[1px]  w-6 ${isScrolled ? "bg-border-gray" : "bg-white"} group-hover:w-9 group-hover:bg-primary transition-all duration-500`} />
+            </div>
           </button>
 
           <Link
             href="/auth/login"
-            className="group flex items-center gap-2 text-xs font-bold text-dark-text hover:text-primary transition-all underline decoration-1 underline-offset-4 decoration-border-gray hover:decoration-primary"
+            className={`group flex flex-row hover:text-primary justify-end items-center gap-2 text-xs font-bold transition-all ${isScrolled ? "text-dark-text" : "text-white"}`}
           >
             <User className="w-4 h-4" />
-            Sign In
+            <div className="flex flex-col items-end gap-1 hover:text-primary transition-colors duration-300">
+              <span>Sign In</span>
+              <div className={`h-[1px]  w-6 ${isScrolled ? "bg-border-gray" : "bg-white"} group-hover:w-10 group-hover:bg-primary transition-all duration-500`} />
+            </div>
           </Link>
 
           <Link
             href="#reservations"
-            className="relative px-6 py-2.5 overflow-hidden group"
+            className="group relative px-5 py-2.5 overflow-hidden bg-primary transition-all hover:bg-primary-dark"
           >
-            <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-0 -skew-x-12 bg-primary group-hover:bg-primary-hover"></span>
-            <span className="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform skew-x-12 bg-primary group-hover:bg-primary-hover"></span>
-            <span className="relative text-[11px] font-black text-white uppercase tracking-widest">
-              Book a Table
+            <span className="relative  z-10 text-[11px] font-black text-white uppercase tracking-[0.2em]">
+              Book A Table
             </span>
+            <div className="absolute top-0 right-0 h-full w-0 bg-white/10 group-hover:w-full transition-all duration-500" />
           </Link>
         </div>
 
@@ -164,8 +181,6 @@ export const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
-
     </nav>
   );
 };

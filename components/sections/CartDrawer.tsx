@@ -13,7 +13,7 @@ interface CartDrawerProps {
 }
 
 export const CartDrawer = ({ isOpen, onClose, onCheckout }: CartDrawerProps) => {
-  const { cartItems, removeFromCart, updateCartQuantity, cartTotal, cartCount } = useStore();
+  const { cartItems, removeFromCart, updateCartQuantity, cartTotal, cartCount, isOnline } = useStore();
 
   // Prevent scrolling when drawer is open
   React.useEffect(() => {
@@ -151,10 +151,13 @@ export const CartDrawer = ({ isOpen, onClose, onCheckout }: CartDrawerProps) => 
 
                 <button
                   onClick={onCheckout}
-                  className="w-full group bg-dark-bg text-white py-6 text-[10px] font-black uppercase tracking-[0.4em] flex items-center justify-center gap-4 hover:bg-primary transition-all duration-700 overflow-hidden relative"
+                  disabled={!isOnline}
+                  className="w-full group bg-dark-bg text-white py-6 text-[10px] font-black uppercase tracking-[0.4em] flex items-center justify-center gap-4 hover:bg-primary transition-all duration-700 overflow-hidden relative disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <span className="relative z-10">Proceed to Checkout</span>
-                  <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-2 transition-transform h-4" />
+                  <span className="relative z-10">
+                    {isOnline ? "Proceed to Checkout" : "Restaurant Closed"}
+                  </span>
+                  {isOnline && <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-2 transition-transform h-4" />}
                   <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform" />
                 </button>
               </div>

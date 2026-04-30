@@ -111,9 +111,7 @@ export const CategoryOffers = () => {
                   className="object-cover group-hover:scale-105 transition-transform duration-[2s]"
                   sizes="(max-width:640px) 100vw, 22vw"
                 />
-                <div className="absolute top-4 right-4 h-8 w-8 bg-white/90 backdrop-blur-md flex items-center justify-center border border-border-gray">
-                  <span className="text-[9px] font-black text-dark-text">CH-0{i + 1}</span>
-                </div>
+            
 
                 {/* Quick order on hover */}
                 <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
